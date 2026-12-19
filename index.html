@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lucas Martiliano | Mathematics</title>
+  <title>Lucas Barbosa | Mathematics</title>
   
   <!-- Google Fonts: Serif for academic headings, Sans-serif for clean reading -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -178,33 +178,42 @@
       margin-bottom: 1.25rem;
     }
 
-    .profile-photo-placeholder {
+    .profile-photo {
       width: 220px;
       height: 220px;
       border-radius: 6px;
       background-color: var(--surface);
       border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      text-align: center;
-      padding: 1rem;
       overflow: hidden;
     }
 
-    .profile-photo-placeholder img {
+    .profile-photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .email-display {
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-top: 1.25rem;
+      padding: 0.7rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .email-display strong {
+      color: var(--navy);
     }
 
     .links-row {
       display: flex;
       gap: 0.8rem;
       flex-wrap: wrap;
-      margin-top: 1.5rem;
+      margin-top: 1rem;
     }
 
     .btn {
@@ -223,16 +232,6 @@
       background: var(--navy);
       color: #ffffff;
       text-decoration: none;
-    }
-
-    .btn-primary {
-      background: var(--navy);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--navy-light);
-      border-color: var(--navy-light);
     }
 
     /* Cards / Lists */
@@ -293,9 +292,9 @@
       .profile-grid {
         grid-template-columns: 1fr;
       }
-      .profile-photo-placeholder {
-        width: 160px;
-        height: 160px;
+      .profile-photo {
+        width: 170px;
+        height: 170px;
         order: -1;
       }
     }
@@ -305,7 +304,7 @@
 
   <header>
     <div class="nav-container">
-      <a href="#about" class="site-title" onclick="switchTab('about')">Lucas Martiliano</a>
+      <a href="#about" class="site-title" onclick="switchTab('about')">Lucas Barbosa</a>
       <nav>
         <button class="active" data-tab="about" onclick="switchTab('about')">About</button>
         <button data-tab="teaching" onclick="switchTab('teaching')">Teaching</button>
@@ -320,7 +319,7 @@
     <section id="about" class="tab-content active">
       <div class="profile-grid">
         <div>
-          <h1>Lucas Barbosa dos Santos Martiliano</h1>
+          <h1>Lucas Barbosa</h1>
           <p class="subtitle">Undergraduate Student at IMPA Tech • FAPERJ Undergraduate Research Fellow</p>
           
           <p>
@@ -329,21 +328,21 @@
             <strong>Prof. Vinicius Gripp Barros Ramos</strong>.
           </p>
           <p>
-            My main mathematical interests lie in pure mathematics, with a strong focus on <strong>Differential Topology</strong>, 
-            <strong>Real Analysis</strong>, and <strong>Complex Analysis</strong>.
+            My main mathematical interests lie in pure mathematics, with a focus on <strong>Differential Topology</strong>.
           </p>
 
+          <div class="email-display">
+            <strong>Email:</strong> al.lucas.martiliano@impatech.edu.br
+          </div>
+
           <div class="links-row">
-            <a href="#" class="btn btn-primary" target="_blank">Curriculum Vitae (PDF)</a>
-            <a href="mailto:your-email@example.com" class="btn">Email</a>
             <a href="#" class="btn" target="_blank">GitHub</a>
             <a href="#" class="btn" target="_blank">Lattes CV</a>
           </div>
         </div>
 
-        <div class="profile-photo-placeholder">
-          <!-- Replace this div content with: <img src="photo.jpg" alt="Lucas Martiliano"> -->
-          <span>Add your photo here<br>(replace with <code><img></code>)</span>
+        <div class="profile-photo">
+          <img src="WhatsApp Image 2026-12-19 at 5.51.17 PM.jpeg" alt="Lucas Barbosa">
         </div>
       </div>
 
@@ -351,33 +350,32 @@
       <div class="item-card">
         <h3>B.Sc. in Mathematics of Technology and Innovation</h3>
         <div class="item-meta">IMPA Tech • Rio de Janeiro, Brazil</div>
-        <p style="margin-bottom: 0;">Undergraduate student focusing on pure mathematics, differential topology, and analysis.</p>
+        <p style="margin-bottom: 0;">Undergraduate student focusing on pure mathematics and differential topology.</p>
       </div>
       <div class="item-card">
         <h3>Undergraduate Research Fellowship (Iniciação Científica)</h3>
         <div class="item-meta">FAPERJ Fellow • Advisor: Vinicius Gripp Barros Ramos</div>
-        <p style="margin-bottom: 0;">Research in differential topology and transversality theory.</p>
+        <p style="margin-bottom: 0;">Undergraduate research in differential topology.</p>
       </div>
     </section>
 
     <!-- TEACHING TAB -->
     <section id="teaching" class="tab-content">
       <h1>Teaching</h1>
-      <p class="subtitle">Teaching experience, lecture notes, problem sets, and exams.</p>
+      <p class="subtitle">Past teaching experience, lecture notes, problem sets, and exams.</p>
 
       <div class="item-card">
-        <h3>Real Analysis Instructor (High School Students)</h3>
-        <div class="item-meta">Course • Real Analysis</div>
+        <h3>Former Analysis Instructor (High School Students)</h3>
+        <div class="item-meta">August – December 2026 • Course Completed</div>
         <p style="margin-bottom: 0;">
-          Instructor of Real Analysis for high school students, covering sequences, series, topology of $\mathbb{R}$, 
-          continuity, uniform continuity, and differentiation.
+          Served as an Analysis instructor for high school students between August and December 2026, covering sequences, series, topology of $\mathbb{R}$, continuity, uniform continuity, and differentiation.
         </p>
       </div>
 
       <h2>Lecture Notes</h2>
       <ul class="resource-list">
         <li>
-          <span><em>Lecture Notes — Real Analysis (Part I: Sequences, Series, and Limits)</em></span>
+          <span><em>Lecture Notes — Analysis (Part I: Sequences, Series, and Limits)</em></span>
           <a href="#" class="badge">PDF (Add Link)</a>
         </li>
         <li>
@@ -401,11 +399,11 @@
       <h2>Exams</h2>
       <ul class="resource-list">
         <li>
-          <span><em>Midterm Exam — Real Analysis</em></span>
+          <span><em>Midterm Exam — Analysis</em></span>
           <a href="#" class="badge">PDF (Add Link)</a>
         </li>
         <li>
-          <span><em>Final Exam — Real Analysis</em></span>
+          <span><em>Final Exam — Analysis</em></span>
           <a href="#" class="badge">PDF (Add Link)</a>
         </li>
       </ul>
@@ -420,29 +418,22 @@
         <h3>Differential Topology</h3>
         <div class="item-meta">FAPERJ Undergraduate Research (IC)</div>
         <p>
-          My current research and studies focus on <strong>Differential Topology</strong>. Building on jet bundles, 
-          the Whitney topology, and Thom's Transversality Theorem, I am working toward studying 
-          <strong>Morse Theory</strong>, the <strong>$h$-cobordism Theorem</strong>, and the 
-          <strong>High-Dimensional Poincaré Conjecture</strong>.
+          My current research and studies focus on <strong>Differential Topology</strong>.
         </p>
         <p style="margin-bottom: 0; color: var(--muted); font-size: 0.92rem;">
-          Key topics: transversality, embeddings & immersions, Sard's theorem, intersection theory mod 2, framings, and cobordism.
+          I have not yet started studying Morse Theory, the $h$-cobordism Theorem, or the High-Dimensional Poincaré Conjecture, but they are topics I plan to explore in future studies.
         </p>
       </div>
 
       <h2>Study Notes (IC)</h2>
       <ul class="resource-list">
         <li>
-          <span><em>Notes on Jet Bundles, Whitney Topology, and Thom's Transversality Theorem</em></span>
+          <span><em>Notes on Differential Topology</em></span>
           <a href="#" class="badge">PDF (Add Link)</a>
         </li>
         <li>
           <span><em>Seminar Notes — Differential Topology</em></span>
           <a href="#" class="badge">PDF (Add Link)</a>
-        </li>
-        <li>
-          <span><em>Upcoming: Morse Theory & $h$-cobordism Notes</em></span>
-          <span class="badge">In Progress</span>
         </li>
       </ul>
     </section>
@@ -471,7 +462,7 @@
   </main>
 
   <footer>
-    © <span id="year"></span> Lucas Barbosa dos Santos Martiliano • Hosted on GitHub Pages
+    © <span id="year"></span> Lucas Barbosa • Hosted on GitHub Pages
   </footer>
 
   <script>
