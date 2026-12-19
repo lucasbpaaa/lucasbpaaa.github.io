@@ -1,431 +1,496 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lucas Martiliano | Matemática</title>
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Merriweather (Serif) & Inter (Sans-serif) -->
+  <title>Lucas Martiliano | Mathematics</title>
+  
+  <!-- Google Fonts: Serif for academic headings, Sans-serif for clean reading -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-
-  <!-- KaTeX for crisp LaTeX math rendering -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navy: '#1e3a5f',
-            navyLight: '#2c5282',
-            paper: '#fafafa',
-          },
-          fontFamily: {
-            serif: ['Merriweather', 'Georgia', 'serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
+  
+  <!-- KaTeX for native LaTeX rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ]
+    });"></script>
 
   <style>
-    /* Transição suave entre abas */
-    .tab-section {
-      display: none;
-      animation: fadeIn 0.25s ease-in-out;
+    :root {
+      --navy: #1e3a5f;
+      --navy-light: #2c5282;
+      --text: #22252a;
+      --muted: #5a6270;
+      --bg: #ffffff;
+      --surface: #f7f9fc;
+      --border: #e2e8f0;
     }
-    .tab-section.active {
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header & Navigation */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.15rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .site-title {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    nav button:hover {
+      color: var(--navy);
+    }
+
+    nav button.active {
+      color: var(--navy);
+      border-bottom-color: var(--navy);
+    }
+
+    /* Main Content */
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4.5rem;
+      min-height: calc(100vh - 150px);
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-content.active {
       display: block;
     }
+
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Estilo refinado para o link ativo da navegação */
-    .nav-btn.active {
-      color: #1e3a5f;
-      font-weight: 600;
-      border-bottom-color: #1e3a5f;
+    h1, h2, h3 {
+      font-family: 'Merriweather', Georgia, serif;
+      color: var(--navy);
+      line-height: 1.3;
     }
 
-    /* Ajuste suave para blocos de equações KaTeX em telas pequenas */
-    .katex-display {
-      overflow-x: auto;
-      overflow-y: hidden;
-      padding: 0.5rem 0;
+    h1 {
+      font-size: 1.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-top: 2.2rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    a {
+      color: var(--navy-light);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* About / Hero layout */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 2.5rem;
+      align-items: start;
+      margin-top: 0.5rem;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .profile-photo-placeholder {
+      width: 220px;
+      height: 220px;
+      border-radius: 6px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 1rem;
+      overflow: hidden;
+    }
+
+    .profile-photo-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .links-row {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.55rem 1.1rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-radius: 4px;
+      border: 1px solid var(--navy);
+      color: var(--navy);
+      background: transparent;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--navy);
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-light);
+      border-color: var(--navy-light);
+    }
+
+    /* Cards / Lists */
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--navy);
+      padding: 1.25rem 1.4rem;
+      border-radius: 4px;
+      margin-bottom: 1.1rem;
+    }
+
+    .item-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .resource-list {
+      list-style: none;
+      margin-top: 0.5rem;
+    }
+
+    .resource-list li {
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .resource-list li:last-child {
+      border-bottom: none;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.2rem 0.55rem;
+      border-radius: 3px;
+      background: #e6eef8;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 700px) {
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+      .profile-photo-placeholder {
+        width: 160px;
+        height: 160px;
+        order: -1;
+      }
     }
   </style>
 </head>
-<body class="bg-paper text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+<body>
 
-  <!-- Barra de Navegação Superior Fixa -->
-  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 sm:py-0 sm:h-16 gap-2 sm:gap-0">
-        <!-- Nome / Identidade -->
-        <button onclick="showTab('inicio')" class="text-left font-serif text-lg sm:text-xl font-bold text-navy tracking-tight hover:opacity-80 transition">
-          Lucas Martiliano
-        </button>
-
-        <!-- Links das Abas -->
-        <nav class="flex items-center space-x-1 sm:space-x-6 overflow-x-auto pb-1 sm:pb-0">
-          <button data-tab="inicio" onclick="showTab('inicio')" class="nav-btn active whitespace-nowrap text-sm text-slate-600 hover:text-navy border-b-2 border-transparent py-2 transition">
-            Início
-          </button>
-          <button data-tab="pesquisa" onclick="showTab('pesquisa')" class="nav-btn whitespace-nowrap text-sm text-slate-600 hover:text-navy border-b-2 border-transparent py-2 transition">
-            Pesquisa & Seminários
-          </button>
-          <button data-tab="notas" onclick="showTab('notas')" class="nav-btn whitespace-nowrap text-sm text-slate-600 hover:text-navy border-b-2 border-transparent py-2 transition">
-            Notas & Listas
-          </button>
-          <button data-tab="conquistas" onclick="showTab('conquistas')" class="nav-btn whitespace-nowrap text-sm text-slate-600 hover:text-navy border-b-2 border-transparent py-2 transition">
-            Conquistas & CV
-          </button>
-        </nav>
-      </div>
+  <header>
+    <div class="nav-container">
+      <a href="#about" class="site-title" onclick="switchTab('about')">Lucas Martiliano</a>
+      <nav>
+        <button class="active" data-tab="about" onclick="switchTab('about')">About</button>
+        <button data-tab="teaching" onclick="switchTab('teaching')">Teaching</button>
+        <button data-tab="research" onclick="switchTab('research')">Research</button>
+        <button data-tab="conferences" onclick="switchTab('conferences')">Conferences</button>
+      </nav>
     </div>
   </header>
 
-  <!-- Conteúdo Principal -->
-  <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14">
-
-    <!-- ==========================================
-         ABA 1: INÍCIO
-         ========================================== -->
-    <section id="inicio" class="tab-section active">
-      <div class="flex flex-col md:flex-row items-center md:items-start gap-8 md:gap-10">
-        <!-- Foto / Avatar Circular -->
-        <div class="flex-shrink-0">
-          <img
-            src="https://placehold.co/320x320/1e3a5f/ffffff?text=LM"
-            onerror="this.src='https://placehold.co/320x320/1e3a5f/ffffff?text=LM'"
-            alt="Lucas Barbosa dos Santos Martiliano"
-            class="w-40 h-40 sm:w-48 sm:h-48 rounded-full object-cover border-4 border-white shadow-md ring-1 ring-slate-200"
-          />
-        </div>
-
-        <!-- Apresentação Acadêmica -->
-        <div class="text-center md:text-left">
-          <h1 class="font-serif text-2xl sm:text-3xl font-bold text-navy mb-2">
-            Lucas Barbosa dos Santos Martiliano
-          </h1>
-          <p class="text-sm uppercase tracking-wider text-slate-500 font-medium mb-5">
-            Graduando em Matemática · IMPA Tech · Rio de Janeiro, RJ
-          </p>
-
-          <p class="text-slate-700 leading-relaxed mb-4">
-            Sou estudante de graduação no <strong>IMPA Tech</strong> (Rio de Janeiro, Brasil), dedicado ao estudo da matemática pura. Meus interesses de estudo e pesquisa concentram-se em <strong>Topologia Diferencial</strong> — incluindo fibrados de jatos, topologia de Whitney, Teorema da Transversalidade de Thom, cobordismo, teoria de interseção mod 2 e teoria de Morse.
-          </p>
-          <p class="text-slate-700 leading-relaxed mb-6">
-            Também atuo e aprofundo meus estudos em <strong>Análise Real e Complexa</strong> (espaços de funções inteiras, princípio de Phragmén–Lindelöf e funções sub-harmônicas), <strong>Teoria da Medida</strong> e <strong>Cadeias de Markov</strong>.
-          </p>
-
-          <!-- Botões de Contato -->
-          <div class="flex flex-wrap justify-center md:justify-start gap-3">
-            <a href="mailto:seu.email@impatech.edu.br" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-navy text-white text-sm font-medium hover:bg-navyLight transition shadow-sm">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-              Email
-            </a>
-            <a href="https://github.com/seu-usuario" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white border border-slate-300 text-slate-700 text-sm font-medium hover:border-navy hover:text-navy transition">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
-              GitHub
-            </a>
-            <a href="http://lattes.cnpq.br/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white border border-slate-300 text-slate-700 text-sm font-medium hover:border-navy hover:text-navy transition">
-              Lattes
-            </a>
-            <button onclick="showTab('conquistas')" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white border border-slate-300 text-slate-700 text-sm font-medium hover:border-navy hover:text-navy transition">
-              CV (PDF)
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Áreas de Interesse (Cards Compactos) -->
-      <div class="mt-14 pt-8 border-t border-slate-200">
-        <h2 class="font-serif text-xl font-bold text-navy mb-6">Áreas de Interesse</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-            <h3 class="font-semibold text-navy mb-1">Topologia Diferencial</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              Fibrados de jatos, topologia de Whitney, transversalidade de Thom, cobordismo, interseção mod 2 e teoria de Morse.
-            </p>
-          </div>
-          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-            <h3 class="font-semibold text-navy mb-1">Análise Real e Complexa</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              Espaços de funções inteiras, princípio de Phragmén–Lindelöf, funções sub-harmônicas e teoria da medida.
-            </p>
-          </div>
-          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-            <h3 class="font-semibold text-navy mb-1">Probabilidade & Álgebra</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              Cadeias de Markov, grupos de simetria, estruturas algébricas básicas e grupo fundamental.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================
-         ABA 2: PESQUISA & SEMINÁRIOS
-         ========================================== -->
-    <section id="pesquisa" class="tab-section">
-      <div class="mb-8">
-        <h1 class="font-serif text-2xl sm:text-3xl font-bold text-navy mb-2">Pesquisa & Seminários</h1>
-        <p class="text-slate-600">Seminários apresentados, estudos avançados em andamento e futuros pré-prints.</p>
-      </div>
-
-      <div class="space-y-6">
-        <!-- Seminário de Topologia Diferencial -->
-        <article class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-          <div class="flex flex-wrap items-center gap-2 mb-2">
-            <span class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-navy/10 text-navy">Seminário · 2h</span>
-            <span class="text-xs text-slate-500">IMPA · Topologia Diferencial</span>
-          </div>
-          <h2 class="font-serif text-xl font-bold text-navy mb-3">
-            Teorema da Transversalidade de Thom e Fibrados de Jatos
-          </h2>
-          <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-4">
-            Exposição de duas horas dedicada à teoria de transversalidade em variedades suaves, construindo o fibrado de $k$-jatos $J^k(X, Y)$ e demonstrando a densidade residual de aplicações cuja extensão em jatos é transversal a uma subvariedade $Z \subset J^k(X, Y)$.
-          </p>
-          <div class="bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 mb-4 text-center overflow-x-auto">
-            $$f \pitchfork Z \iff d f_x(T_x X) + T_{f(x)} Z = T_{f(x)} Y \quad \forall x \in f^{-1}(Z),$$
-            $$j^k f : X \longrightarrow J^k(X, Y), \qquad \mathcal{T}_Z = \{ f \in C^\infty(X, Y) \mid j^k f \pitchfork Z \}.$$
-          </div>
-          <div class="flex flex-wrap gap-3">
-            <a href="#" onclick="showNotice('Adicione o link dos seus slides ou notas em PDF aqui.'); return false;" class="text-sm font-medium text-navy hover:underline">
-              → Notas do seminário (PDF)
-            </a>
-          </div>
-        </article>
-
-        <!-- Curso de Verão IMPA 2027 -->
-        <article class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-          <div class="flex flex-wrap items-center gap-2 mb-2">
-            <span class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-emerald-100 text-emerald-800">Em preparação · 2027</span>
-            <span class="text-xs text-slate-500">IMPA · Análise Complexa</span>
-          </div>
-          <h2 class="font-serif text-xl font-bold text-navy mb-3">
-            Curso de Verão do IMPA 2027: Espaços de Funções Inteiras
-          </h2>
-          <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-4">
-            Preparação acadêmica focada na teoria de funções inteiras de ordem finita, crescimento assintótico, tipo exponencial, funções sub-harmônicas e aplicações do princípio de Phragmén–Lindelöf.
-          </p>
-          <div class="bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 mb-2 text-center overflow-x-auto">
-            $$\rho = \limsup_{r \to \infty} \frac{\log \log M(r)}{\log r}, \qquad \sigma = \limsup_{r \to \infty} \frac{\log M(r)}{r^\rho},$$
-            $$\text{onde } M(r) = \sup_{|z| = r} |f(z)|.$$
-          </div>
-        </article>
-
-        <!-- Placeholder para Pré-prints / arXiv -->
-        <article class="bg-white rounded-xl border border-dashed border-slate-300 p-6">
-          <div class="flex items-center gap-2 mb-2">
-            <span class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-slate-100 text-slate-600">Em breve</span>
-          </div>
-          <h2 class="font-serif text-lg font-bold text-slate-700 mb-1">
-            Pré-prints e Artigos (arXiv)
-          </h2>
-          <p class="text-sm text-slate-600">
-            Espaço reservado para futuros pré-prints, trabalhos de iniciação científica e links para o <em>arXiv</em>.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- ==========================================
-         ABA 3: NOTAS & LISTAS
-         ========================================== -->
-    <section id="notas" class="tab-section">
-      <div class="mb-8">
-        <h1 class="font-serif text-2xl sm:text-3xl font-bold text-navy mb-2">Notas & Listas</h1>
-        <p class="text-slate-600">Notas de aula digitadas em LaTeX, demonstrações detalhadas e listas de exercícios.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Análise Real -->
-        <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
-          <div>
-            <span class="text-xs font-semibold uppercase tracking-wider text-navy">Análise Real</span>
-            <h2 class="font-serif text-lg font-bold text-slate-900 mt-1 mb-2">
-              Notas Introdutórias de Análise na Reta
-            </h2>
-            <p class="text-sm text-slate-600 leading-relaxed mb-4">
-              Cobrindo topologia em $\mathbb{R}$, sequências e séries, continuidade uniforme, diferenciabilidade, Teorema de Rolle e Teorema do Valor Médio (TVM).
-            </p>
-            <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 mb-4 text-center text-sm overflow-x-auto">
-              $$f'(c) = \frac{f(b) - f(a)}{b - a}, \quad c \in (a, b)$$
-            </div>
-          </div>
-          <button onclick="showNotice('Substitua pelo link do seu arquivo PDF de Análise Real (Google Drive ou GitHub).')" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2 rounded-lg border border-navy text-navy text-sm font-medium hover:bg-navy hover:text-white transition">
-            Abrir PDF
-          </button>
-        </div>
-
-        <!-- Listas de Análise Real -->
-        <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
-          <div>
-            <span class="text-xs font-semibold uppercase tracking-wider text-navy">Análise Real</span>
-            <h2 class="font-serif text-lg font-bold text-slate-900 mt-1 mb-2">
-              Listas de Exercícios Resolvidas
-            </h2>
-            <p class="text-sm text-slate-600 leading-relaxed mb-4">
-              Coleção de problemas sobre compacidade, convergência de séries numéricas e critérios de continuidade uniforme em intervalos.
-            </p>
-            <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 mb-4 text-center text-sm overflow-x-auto">
-              $$\forall \varepsilon > 0,\ \exists \delta > 0:\ |x-y|<\delta \implies |f(x)-f(y)|<\varepsilon$$
-            </div>
-          </div>
-          <button onclick="showNotice('Substitua pelo link do seu PDF de Listas de Análise Real.')" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2 rounded-lg border border-navy text-navy text-sm font-medium hover:bg-navy hover:text-white transition">
-            Abrir PDF
-          </button>
-        </div>
-
-        <!-- Álgebra -->
-        <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between md:col-span-2">
-          <div>
-            <span class="text-xs font-semibold uppercase tracking-wider text-navy">Álgebra & Topologia Algébrica</span>
-            <h2 class="font-serif text-lg font-bold text-slate-900 mt-1 mb-2">
-              Grupos de Simetria, $\mathbb{Z}_n$ e Grupo Fundamental
-            </h2>
-            <p class="text-sm text-slate-600 leading-relaxed mb-4">
-              Resumo de conceitos fundamentais sobre grupos cíclicos, ações de grupos, simetrias geométricas e uma introdução ao grupo fundamental $\pi_1(X, x_0)$.
-            </p>
-            <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 mb-4 text-center text-sm overflow-x-auto">
-              $$\pi_1(S^1, x_0) \cong (\mathbb{Z}, +), \qquad \mathbb{Z}_n = \mathbb{Z} / n\mathbb{Z}$$
-            </div>
-          </div>
-          <button onclick="showNotice('Substitua pelo link do seu PDF de notas de Álgebra.')" class="inline-flex items-center justify-center gap-2 sm:w-auto px-5 py-2 rounded-lg border border-navy text-navy text-sm font-medium hover:bg-navy hover:text-white transition">
-            Abrir PDF
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================
-         ABA 4: CONQUISTAS & CV
-         ========================================== -->
-    <section id="conquistas" class="tab-section">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+  <main>
+    <!-- ABOUT / HOME TAB -->
+    <section id="about" class="tab-content active">
+      <div class="profile-grid">
         <div>
-          <h1 class="font-serif text-2xl sm:text-3xl font-bold text-navy mb-2">Conquistas & CV</h1>
-          <p class="text-slate-600">Formação acadêmica, competições matemáticas e participação em eventos.</p>
+          <h1>Lucas Barbosa dos Santos Martiliano</h1>
+          <p class="subtitle">Undergraduate Student at IMPA Tech • FAPERJ Undergraduate Research Fellow</p>
+          
+          <p>
+            Welcome to my academic webpage. I am an undergraduate student at <strong>IMPA Tech</strong> in Rio de Janeiro, Brazil. 
+            I am also a <strong>FAPERJ</strong> undergraduate research fellow (<em>Iniciação Científica</em>), advised by 
+            <strong>Prof. Vinicius Gripp Barros Ramos</strong>.
+          </p>
+          <p>
+            My main mathematical interests lie in pure mathematics, with a strong focus on <strong>Differential Topology</strong>, 
+            <strong>Real Analysis</strong>, and <strong>Complex Analysis</strong>.
+          </p>
+
+          <div class="links-row">
+            <a href="#" class="btn btn-primary" target="_blank">Curriculum Vitae (PDF)</a>
+            <a href="mailto:your-email@example.com" class="btn">Email</a>
+            <a href="#" class="btn" target="_blank">GitHub</a>
+            <a href="#" class="btn" target="_blank">Lattes CV</a>
+          </div>
         </div>
-        <button onclick="showNotice('Adicione o arquivo cv.pdf na mesma pasta do repositório e atualize este link.')" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-navy text-white text-sm font-medium hover:bg-navyLight transition shadow-sm whitespace-nowrap">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-          Baixar CV (PDF)
-        </button>
+
+        <div class="profile-photo-placeholder">
+          <!-- Replace this div content with: <img src="photo.jpg" alt="Lucas Martiliano"> -->
+          <span>Add your photo here<br>(replace with <code><img></code>)</span>
+        </div>
       </div>
 
-      <!-- Linha do Tempo -->
-      <div class="relative border-l-2 border-slate-200 pl-6 sm:pl-8 space-y-8 ml-2">
-        <!-- Item 1 -->
-        <div class="relative">
-          <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-navy border-4 border-paper"></span>
-          <span class="text-xs font-semibold uppercase tracking-wider text-navy">Evento Científico</span>
-          <h2 class="font-serif text-lg font-bold text-slate-900 mt-0.5">
-            35º Colóquio Brasileiro de Matemática (CBM)
-          </h2>
-          <p class="text-sm text-slate-600 mt-1">
-            Participação no principal encontro da comunidade matemática brasileira, realizado no IMPA (Rio de Janeiro).
-          </p>
-        </div>
-
-        <!-- Item 2 -->
-        <div class="relative">
-          <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-navy border-4 border-paper"></span>
-          <span class="text-xs font-semibold uppercase tracking-wider text-navy">Competição</span>
-          <h2 class="font-serif text-lg font-bold text-slate-900 mt-0.5">
-            6ª Competição Elon Lages Lima de Matemática
-          </h2>
-          <p class="text-sm text-slate-600 mt-1">
-            Participação com certificado oficial emitido pela competição nacional voltada a estudantes de graduação e ensino médio em matemática.
-          </p>
-        </div>
-
-        <!-- Item 3 -->
-        <div class="relative">
-          <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-navy border-4 border-paper"></span>
-          <span class="text-xs font-semibold uppercase tracking-wider text-navy">Formação Acadêmica</span>
-          <h2 class="font-serif text-lg font-bold text-slate-900 mt-0.5">
-            Graduação em Matemática — IMPA Tech
-          </h2>
-          <p class="text-sm text-slate-600 mt-1">
-            Instituto de Matemática Pura e Aplicada (IMPA Tech), Rio de Janeiro, Brasil. Anteriormente aprovado na <strong>Unicamp</strong> via COMVEST.
-          </p>
-        </div>
+      <h2>Academic Profile</h2>
+      <div class="item-card">
+        <h3>B.Sc. in Mathematics of Technology and Innovation</h3>
+        <div class="item-meta">IMPA Tech • Rio de Janeiro, Brazil</div>
+        <p style="margin-bottom: 0;">Undergraduate student focusing on pure mathematics, differential topology, and analysis.</p>
+      </div>
+      <div class="item-card">
+        <h3>Undergraduate Research Fellowship (Iniciação Científica)</h3>
+        <div class="item-meta">FAPERJ Fellow • Advisor: Vinicius Gripp Barros Ramos</div>
+        <p style="margin-bottom: 0;">Research in differential topology and transversality theory.</p>
       </div>
     </section>
 
+    <!-- TEACHING TAB -->
+    <section id="teaching" class="tab-content">
+      <h1>Teaching</h1>
+      <p class="subtitle">Teaching experience, lecture notes, problem sets, and exams.</p>
+
+      <div class="item-card">
+        <h3>Real Analysis Instructor (High School Students)</h3>
+        <div class="item-meta">Course • Real Analysis</div>
+        <p style="margin-bottom: 0;">
+          Instructor of Real Analysis for high school students, covering sequences, series, topology of $\mathbb{R}$, 
+          continuity, uniform continuity, and differentiation.
+        </p>
+      </div>
+
+      <h2>Lecture Notes</h2>
+      <ul class="resource-list">
+        <li>
+          <span><em>Lecture Notes — Real Analysis (Part I: Sequences, Series, and Limits)</em></span>
+          <a href="#" class="badge">PDF (Add Link)</a>
+        </li>
+        <li>
+          <span><em>Lecture Notes — Continuity and Differentiation</em></span>
+          <a href="#" class="badge">PDF (Add Link)</a>
+        </li>
+      </ul>
+
+      <h2>Problem Sets</h2>
+      <ul class="resource-list">
+        <li>
+          <span><em>Problem Set 1 — Sequences, Series, and Topology on $\mathbb{R}$</em></span>
+          <a href="#" class="badge">PDF (Add Link)</a>
+        </li>
+        <li>
+          <span><em>Problem Set 2 — Continuity, Uniform Continuity, and Derivatives</em></span>
+          <a href="#" class="badge">PDF (Add Link)</a>
+        </li>
+      </ul>
+
+      <h2>Exams</h2>
+      <ul class="resource-list">
+        <li>
+          <span><em>Midterm Exam — Real Analysis</em></span>
+          <a href="#" class="badge">PDF (Add Link)</a>
+        </li>
+        <li>
+          <span><em>Final Exam — Real Analysis</em></span>
+          <a href="#" class="badge">PDF (Add Link)</a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- RESEARCH / IC TAB -->
+    <section id="research" class="tab-content">
+      <h1>Research & Study Notes</h1>
+      <p class="subtitle">Undergraduate Research (IC) • Advised by Vinicius Gripp Barros Ramos</p>
+
+      <div class="item-card">
+        <h3>Differential Topology</h3>
+        <div class="item-meta">FAPERJ Undergraduate Research (IC)</div>
+        <p>
+          My current research and studies focus on <strong>Differential Topology</strong>. Building on jet bundles, 
+          the Whitney topology, and Thom's Transversality Theorem, I am working toward studying 
+          <strong>Morse Theory</strong>, the <strong>$h$-cobordism Theorem</strong>, and the 
+          <strong>High-Dimensional Poincaré Conjecture</strong>.
+        </p>
+        <p style="margin-bottom: 0; color: var(--muted); font-size: 0.92rem;">
+          Key topics: transversality, embeddings & immersions, Sard's theorem, intersection theory mod 2, framings, and cobordism.
+        </p>
+      </div>
+
+      <h2>Study Notes (IC)</h2>
+      <ul class="resource-list">
+        <li>
+          <span><em>Notes on Jet Bundles, Whitney Topology, and Thom's Transversality Theorem</em></span>
+          <a href="#" class="badge">PDF (Add Link)</a>
+        </li>
+        <li>
+          <span><em>Seminar Notes — Differential Topology</em></span>
+          <a href="#" class="badge">PDF (Add Link)</a>
+        </li>
+        <li>
+          <span><em>Upcoming: Morse Theory & $h$-cobordism Notes</em></span>
+          <span class="badge">In Progress</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- CONFERENCES TAB -->
+    <section id="conferences" class="tab-content">
+      <h1>Conferences & Events</h1>
+      <p class="subtitle">Academic events, colloquia, and participation.</p>
+
+      <div class="item-card">
+        <h3>1st Undergraduate Colloquium at IMPA Tech</h3>
+        <div class="item-meta">IMPA Tech • Role: Monitor</div>
+        <p style="margin-bottom: 0;">
+          Served as a monitor supporting the organization and activities of the first undergraduate colloquium hosted at IMPA Tech.
+        </p>
+      </div>
+
+      <div class="item-card">
+        <h3>35th Brazilian Mathematics Colloquium (35º CBM)</h3>
+        <div class="item-meta">IMPA, Rio de Janeiro • Role: Attendee</div>
+        <p style="margin-bottom: 0;">
+          Participated as an attendee in the 35th edition of the Brazilian Mathematics Colloquium at the Instituto de Matemática Pura e Aplicada (IMPA).
+        </p>
+      </div>
+    </section>
   </main>
 
-  <!-- Caixa de Mensagem Discreta (Substitui alert()) -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-navy text-white text-sm px-5 py-3 rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50 max-w-sm text-center">
-    <span id="toast-message"></span>
-  </div>
-
-  <!-- Rodapé -->
-  <footer class="border-t border-slate-200 bg-white mt-auto">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <span>© 2026 Lucas Martiliano. Todos os direitos reservados.</span>
-      <span>IMPA Tech · Rio de Janeiro, Brasil</span>
-    </div>
+  <footer>
+    © <span id="year"></span> Lucas Barbosa dos Santos Martiliano • Hosted on GitHub Pages
   </footer>
 
-  <!-- Scripts de Navegação e Renderização KaTeX -->
   <script>
-    function showTab(tabId) {
-      // Atualiza visibilidade das seções
-      document.querySelectorAll('.tab-section').forEach(section => {
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(section => {
         section.classList.remove('active');
       });
-      const target = document.getElementById(tabId);
-      if (target) target.classList.add('active');
-
-      // Atualiza estado ativo dos botões de navegação
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      document.querySelectorAll('nav button').forEach(btn => {
+        btn.classList.remove('active');
       });
 
-      // Rola suavemente para o topo da página
+      const targetSection = document.getElementById(tabId);
+      const targetBtn = document.querySelector(`nav button[data-tab="${tabId}"]`);
+      if (targetSection) targetSection.classList.add('active');
+      if (targetBtn) targetBtn.classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
-    let toastTimeout;
-    function showNotice(message) {
-      const toast = document.getElementById('toast');
-      const toastMsg = document.getElementById('toast-message');
-      toastMsg.textContent = message;
-      toast.classList.remove('opacity-0', 'pointer-events-none');
-      toast.classList.add('opacity-100');
-
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.remove('opacity-100');
-        toast.classList.add('opacity-0', 'pointer-events-none');
-      }, 3200);
-    }
-
-    // Inicializa a renderização automática de fórmulas LaTeX com KaTeX
-    document.addEventListener("DOMContentLoaded", function() {
-      if (typeof renderMathInElement === 'function') {
-        renderMathInElement(document.body, {
-          delimiters: [
-            { left: '$$', right: '$$', display: true },
-            { left: '$', right: '$', display: false }
-          ],
-          throwOnError: false
-        });
-      }
-    });
   </script>
 </body>
 </html>
