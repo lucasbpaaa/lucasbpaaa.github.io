@@ -4,13 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lucas Barbosa | Mathematics</title>
-  
-  <!-- Google Fonts: Serif for academic headings, Sans-serif for clean reading -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  
-  <!-- KaTeX for native LaTeX rendering -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX for LaTeX rendering -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
@@ -23,12 +22,12 @@
 
   <style>
     :root {
-      --navy: #1e3a5f;
-      --navy-light: #2c5282;
-      --text: #22252a;
-      --muted: #5a6270;
-      --bg: #ffffff;
-      --surface: #f7f9fc;
+      --primary: #1e3a5f;
+      --primary-hover: #2c5282;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #64748b;
       --border: #e2e8f0;
     }
 
@@ -40,25 +39,25 @@
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--text);
       background-color: var(--bg);
-      line-height: 1.68;
+      color: var(--text);
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
     /* Header & Navigation */
     header {
+      background-color: var(--card);
       border-bottom: 1px solid var(--border);
-      background: var(--bg);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 100;
     }
 
-    .nav-container {
-      max-width: 920px;
+    .nav-wrapper {
+      max-width: 960px;
       margin: 0 auto;
-      padding: 1.15rem 1.5rem;
+      padding: 1.1rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -66,197 +65,195 @@
       gap: 1rem;
     }
 
-    .site-title {
+    .brand {
       font-family: 'Merriweather', Georgia, serif;
       font-size: 1.25rem;
       font-weight: 700;
-      color: var(--navy);
+      color: var(--primary);
       text-decoration: none;
-      letter-spacing: -0.01em;
     }
 
     nav {
       display: flex;
-      gap: 1.5rem;
+      gap: 1.25rem;
       flex-wrap: wrap;
     }
 
     nav button {
-      background: none;
+      background: transparent;
       border: none;
       font-family: inherit;
       font-size: 0.95rem;
       font-weight: 500;
       color: var(--muted);
       cursor: pointer;
-      padding: 0.25rem 0;
-      border-bottom: 2px solid transparent;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
       transition: all 0.2s ease;
     }
 
     nav button:hover {
-      color: var(--navy);
+      color: var(--primary);
+      background-color: #f1f5f9;
     }
 
     nav button.active {
-      color: var(--navy);
-      border-bottom-color: var(--navy);
+      color: var(--primary);
+      background-color: #e6eef8;
     }
 
-    /* Main Content */
+    /* Layout Container */
     main {
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 3rem 1.5rem 4.5rem;
-      min-height: calc(100vh - 150px);
+      padding: 2.5rem 1.5rem 4rem;
+      min-height: calc(100vh - 140px);
     }
 
-    .tab-content {
+    .tab-panel {
       display: none;
       animation: fadeIn 0.25s ease;
     }
 
-    .tab-content.active {
+    .tab-panel.active {
       display: block;
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     h1, h2, h3 {
       font-family: 'Merriweather', Georgia, serif;
-      color: var(--navy);
-      line-height: 1.3;
+      color: var(--primary);
     }
 
     h1 {
-      font-size: 1.9rem;
-      margin-bottom: 0.5rem;
+      font-size: 2rem;
+      margin-bottom: 0.4rem;
     }
 
     h2 {
-      font-size: 1.35rem;
-      margin-top: 2.2rem;
-      margin-bottom: 0.9rem;
+      font-size: 1.3rem;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
       padding-bottom: 0.4rem;
       border-bottom: 1px solid var(--border);
     }
 
     h3 {
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       margin-bottom: 0.35rem;
     }
 
     p {
       margin-bottom: 1rem;
-      color: var(--text);
-    }
-
-    a {
-      color: var(--navy-light);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    /* About / Hero layout */
-    .profile-grid {
-      display: grid;
-      grid-template-columns: 1fr 220px;
-      gap: 2.5rem;
-      align-items: start;
-      margin-top: 0.5rem;
     }
 
     .subtitle {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       color: var(--muted);
       margin-bottom: 1.25rem;
     }
 
-    .profile-photo {
-      width: 220px;
-      height: 220px;
-      border-radius: 6px;
-      background-color: var(--surface);
+    /* Hero Card */
+    .hero-card {
+      background: var(--card);
       border: 1px solid var(--border);
-      overflow: hidden;
+      border-radius: 10px;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 2.25rem;
+      align-items: center;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     }
 
-    .profile-photo img {
+    /* Portrait Photo Framing */
+    .photo-frame {
+      width: 220px;
+      aspect-ratio: 3 / 4;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background-color: #e2e8f0;
+      box-shadow: 0 4px 12px rgba(30, 58, 95, 0.08);
+    }
+
+    .photo-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 20%;
+      object-position: center 25%;
+      display: block;
     }
 
-    .email-display {
-      font-size: 0.95rem;
-      color: var(--text);
-      margin-top: 1.25rem;
-      padding: 0.7rem 1rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 4px;
+    .email-box {
       display: inline-block;
+      margin-top: 0.75rem;
+      padding: 0.6rem 1rem;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.93rem;
+      color: var(--text);
     }
 
-    .email-display strong {
-      color: var(--navy);
+    .email-box strong {
+      color: var(--primary);
     }
 
-    .links-row {
+    .actions {
+      margin-top: 1.25rem;
       display: flex;
-      gap: 0.8rem;
+      gap: 0.75rem;
       flex-wrap: wrap;
-      margin-top: 1rem;
     }
 
     .btn {
       display: inline-block;
-      padding: 0.55rem 1.1rem;
+      padding: 0.55rem 1.15rem;
       font-size: 0.9rem;
       font-weight: 500;
-      border-radius: 4px;
-      border: 1px solid var(--navy);
-      color: var(--navy);
-      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      text-decoration: none;
       transition: all 0.2s ease;
     }
 
     .btn:hover {
-      background: var(--navy);
+      background-color: var(--primary);
       color: #ffffff;
-      text-decoration: none;
     }
 
-    /* Cards / Lists */
-    .item-card {
-      background: var(--surface);
+    /* Content Cards */
+    .card {
+      background: var(--card);
       border: 1px solid var(--border);
-      border-left: 3px solid var(--navy);
-      padding: 1.25rem 1.4rem;
-      border-radius: 4px;
-      margin-bottom: 1.1rem;
+      border-radius: 8px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
     }
 
-    .item-meta {
-      font-size: 0.85rem;
+    .meta {
+      font-size: 0.86rem;
       color: var(--muted);
       margin-bottom: 0.5rem;
     }
 
-    .resource-list {
+    .link-list {
       list-style: none;
-      margin-top: 0.5rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
     }
 
-    .resource-list li {
-      padding: 0.65rem 0;
+    .link-list li {
+      padding: 0.9rem 1.25rem;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
@@ -265,37 +262,44 @@
       flex-wrap: wrap;
     }
 
-    .resource-list li:last-child {
+    .link-list li:last-child {
       border-bottom: none;
     }
 
-    .badge {
-      font-size: 0.78rem;
+    .pill {
+      font-size: 0.8rem;
       font-weight: 500;
-      padding: 0.2rem 0.55rem;
-      border-radius: 3px;
-      background: #e6eef8;
-      color: var(--navy);
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background-color: #e6eef8;
+      color: var(--primary);
+      text-decoration: none;
       white-space: nowrap;
+      transition: background-color 0.2s ease;
     }
 
-    /* Footer */
+    .pill:hover {
+      background-color: #d2e2f4;
+    }
+
     footer {
       border-top: 1px solid var(--border);
+      background-color: var(--card);
       text-align: center;
-      padding: 1.5rem;
+      padding: 1.35rem;
       font-size: 0.85rem;
       color: var(--muted);
     }
 
-    @media (max-width: 700px) {
-      .profile-grid {
+    @media (max-width: 720px) {
+      .hero-card {
         grid-template-columns: 1fr;
+        text-align: left;
       }
-      .profile-photo {
-        width: 170px;
-        height: 170px;
+      .photo-frame {
+        width: 180px;
         order: -1;
+        margin: 0 auto;
       }
     }
   </style>
@@ -303,118 +307,118 @@
 <body>
 
   <header>
-    <div class="nav-container">
-      <a href="#about" class="site-title" onclick="switchTab('about')">Lucas Barbosa</a>
+    <div class="nav-wrapper">
+      <a href="#about" class="brand" onclick="openTab('about')">Lucas Barbosa</a>
       <nav>
-        <button class="active" data-tab="about" onclick="switchTab('about')">About</button>
-        <button data-tab="teaching" onclick="switchTab('teaching')">Teaching</button>
-        <button data-tab="research" onclick="switchTab('research')">Research</button>
-        <button data-tab="conferences" onclick="switchTab('conferences')">Conferences</button>
+        <button class="active" data-tab="about" onclick="openTab('about')">About</button>
+        <button data-tab="teaching" onclick="openTab('teaching')">Teaching</button>
+        <button data-tab="research" onclick="openTab('research')">Research</button>
+        <button data-tab="conferences" onclick="openTab('conferences')">Conferences</button>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- ABOUT / HOME TAB -->
-    <section id="about" class="tab-content active">
-      <div class="profile-grid">
+    <!-- ABOUT -->
+    <section id="about" class="tab-panel active">
+      <div class="hero-card">
         <div>
           <h1>Lucas Barbosa</h1>
           <p class="subtitle">Undergraduate Student at IMPA Tech • FAPERJ Undergraduate Research Fellow</p>
-          
+
           <p>
-            Welcome to my academic webpage. I am an undergraduate student at <strong>IMPA Tech</strong> in Rio de Janeiro, Brazil. 
-            I am also a <strong>FAPERJ</strong> undergraduate research fellow, advised by 
+            Welcome to my academic webpage. I am an undergraduate student at <strong>IMPA Tech</strong> in Rio de Janeiro, Brazil.
+            I am also a <strong>FAPERJ</strong> undergraduate research fellow, advised by
             <strong>Prof. Vinicius Gripp Barros Ramos</strong>.
           </p>
           <p>
             My main mathematical interests lie in pure mathematics, with a focus on <strong>Differential Topology</strong>.
           </p>
 
-          <div class="email-display">
+          <div class="email-box">
             <strong>Email:</strong> al.lucas.martiliano@impatech.edu.br
           </div>
 
-          <div class="links-row">
+          <div class="actions">
             <a href="#" class="btn" target="_blank">Lattes CV</a>
           </div>
         </div>
 
-        <div class="profile-photo">
+        <div class="photo-frame">
           <img src="WhatsApp Image 2026-12-19 at 5.51.17 PM.jpeg" alt="Lucas Barbosa">
         </div>
       </div>
 
       <h2>Academic Profile</h2>
-      <div class="item-card">
+      <div class="card">
         <h3>B.Sc. in Mathematics of Technology and Innovation</h3>
-        <div class="item-meta">IMPA Tech • Rio de Janeiro, Brazil</div>
+        <div class="meta">IMPA Tech • Rio de Janeiro, Brazil</div>
       </div>
-      <div class="item-card">
+      <div class="card">
         <h3>Undergraduate Research Fellowship (Iniciação Científica)</h3>
-        <div class="item-meta">FAPERJ Fellow • Advisor: Vinicius Gripp Barros Ramos</div>
+        <div class="meta">FAPERJ Fellow • Advisor: Vinicius Gripp Barros Ramos</div>
         <p style="margin-bottom: 0;">Undergraduate research in differential topology.</p>
       </div>
     </section>
 
-    <!-- TEACHING TAB -->
-    <section id="teaching" class="tab-content">
+    <!-- TEACHING -->
+    <section id="teaching" class="tab-panel">
       <h1>Teaching</h1>
       <p class="subtitle">Past teaching experience, lecture notes, problem sets, and exams.</p>
 
-      <div class="item-card">
+      <div class="card">
         <h3>Former Analysis Instructor (High School Students)</h3>
-        <div class="item-meta">August – December 2026 • Course Completed</div>
+        <div class="meta">August – December 2026 • Course Completed</div>
         <p style="margin-bottom: 0;">
           Served as an Analysis instructor for high school students between August and December 2026, covering sequences, series, topology of $\mathbb{R}$, continuity, uniform continuity, and differentiation.
         </p>
       </div>
 
       <h2>Lecture Notes</h2>
-      <ul class="resource-list">
+      <ul class="link-list">
         <li>
           <span><em>Lecture Notes — Analysis (Part I: Sequences, Series, and Limits)</em></span>
-          <a href="#" class="badge">PDF (Add Link)</a>
+          <a href="#" class="pill">PDF (Add Link)</a>
         </li>
         <li>
           <span><em>Lecture Notes — Continuity and Differentiation</em></span>
-          <a href="#" class="badge">PDF (Add Link)</a>
+          <a href="#" class="pill">PDF (Add Link)</a>
         </li>
       </ul>
 
       <h2>Problem Sets</h2>
-      <ul class="resource-list">
+      <ul class="link-list">
         <li>
           <span><em>Problem Set 1 — Sequences, Series, and Topology on $\mathbb{R}$</em></span>
-          <a href="#" class="badge">PDF (Add Link)</a>
+          <a href="#" class="pill">PDF (Add Link)</a>
         </li>
         <li>
           <span><em>Problem Set 2 — Continuity, Uniform Continuity, and Derivatives</em></span>
-          <a href="#" class="badge">PDF (Add Link)</a>
+          <a href="#" class="pill">PDF (Add Link)</a>
         </li>
       </ul>
 
       <h2>Exams</h2>
-      <ul class="resource-list">
+      <ul class="link-list">
         <li>
           <span><em>Midterm Exam — Analysis</em></span>
-          <a href="#" class="badge">PDF (Add Link)</a>
+          <a href="#" class="pill">PDF (Add Link)</a>
         </li>
         <li>
           <span><em>Final Exam — Analysis</em></span>
-          <a href="#" class="badge">PDF (Add Link)</a>
+          <a href="#" class="pill">PDF (Add Link)</a>
         </li>
       </ul>
     </section>
 
-    <!-- RESEARCH / IC TAB -->
-    <section id="research" class="tab-content">
+    <!-- RESEARCH -->
+    <section id="research" class="tab-panel">
       <h1>Research & Study Notes</h1>
       <p class="subtitle">Undergraduate Research (IC) • Advised by Vinicius Gripp Barros Ramos</p>
 
-      <div class="item-card">
+      <div class="card">
         <h3>Differential Topology</h3>
-        <div class="item-meta">FAPERJ Undergraduate Research (IC)</div>
+        <div class="meta">FAPERJ Undergraduate Research (IC)</div>
         <p>
           My current research and studies focus on <strong>Differential Topology</strong>.
         </p>
@@ -424,33 +428,33 @@
       </div>
 
       <h2>Study Notes (IC)</h2>
-      <ul class="resource-list">
+      <ul class="link-list">
         <li>
           <span><em>Notes on Differential Topology</em></span>
-          <a href="#" class="badge">PDF (Add Link)</a>
+          <a href="#" class="pill">PDF (Add Link)</a>
         </li>
         <li>
           <span><em>Seminar Notes — Differential Topology</em></span>
-          <a href="#" class="badge">PDF (Add Link)</a>
+          <a href="#" class="pill">PDF (Add Link)</a>
         </li>
       </ul>
     </section>
 
-    <!-- CONFERENCES TAB -->
-    <section id="conferences" class="tab-content">
+    <!-- CONFERENCES -->
+    <section id="conferences" class="tab-panel">
       <h1>Conferences & Events</h1>
 
-      <div class="item-card">
+      <div class="card">
         <h3>1st Undergraduate Colloquium at IMPA Tech</h3>
-        <div class="item-meta">IMPA Tech • Role: Monitor</div>
+        <div class="meta">IMPA Tech • Role: Monitor</div>
         <p style="margin-bottom: 0;">
           Served as a monitor supporting the organization and activities of the first undergraduate colloquium hosted at IMPA Tech.
         </p>
       </div>
 
-      <div class="item-card">
+      <div class="card">
         <h3>35th Brazilian Mathematics Colloquium (35º CBM)</h3>
-        <div class="item-meta">IMPA, Rio de Janeiro • Role: Attendee</div>
+        <div class="meta">IMPA, Rio de Janeiro • Role: Attendee</div>
         <p style="margin-bottom: 0;">
           Participated as an attendee in the 35th edition of the Brazilian Mathematics Colloquium at the Instituto de Matemática Pura e Aplicada (IMPA).
         </p>
@@ -465,17 +469,13 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    function switchTab(tabId) {
-      document.querySelectorAll('.tab-content').forEach(section => {
-        section.classList.remove('active');
-      });
-      document.querySelectorAll('nav button').forEach(btn => {
-        btn.classList.remove('active');
-      });
+    function openTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+      document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
 
-      const targetSection = document.getElementById(tabId);
+      const targetPanel = document.getElementById(tabId);
       const targetBtn = document.querySelector(`nav button[data-tab="${tabId}"]`);
-      if (targetSection) targetSection.classList.add('active');
+      if (targetPanel) targetPanel.classList.add('active');
       if (targetBtn) targetBtn.classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
