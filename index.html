@@ -384,7 +384,7 @@
           </div>
 
           <div class="actions">
-            <a href="https://lattes.cnpq.br/7057573660892850" class="btn" target="_blank">Lattes CV</a>
+            <a href="https://busca-cv-lattes.cnpq.br/curriculo/7057573660892850" class="btn" target="_blank">Lattes CV</a>
           </div>
         </div>
 
@@ -501,14 +501,29 @@
       </ul>
     </section>
 
-    <!-- RESEARCH -->
+    <!-- RESEARCH (INDEX OF IC / RESEARCH PROJECTS) -->
     <section id="research" class="tab-panel">
-      <h1>Research & Study Notes</h1>
-      <p class="subtitle">Undergraduate Research (IC) • Advised by Vinicius Gripp Barros Ramos</p>
+      <h1>Research</h1>
+      <p class="subtitle">Select a project below to view study logs, dates, and PDF notes.</p>
+
+      <div class="card course-link-card" onclick="openTab('research-diff-topology', 'research')">
+        <div>
+          <h3>Differential Topology</h3>
+          <div class="meta" style="margin-bottom: 0;">FAPERJ Undergraduate Research (IC) • Advisor: Vinicius Gripp Barros Ramos</div>
+        </div>
+        <span class="pill">View Project →</span>
+      </div>
+
+      <!-- To add more research projects/ICs later, duplicate the card above and create a matching <section id="research-..."> below -->
+    </section>
+
+    <!-- RESEARCH DETAIL PAGE: DIFFERENTIAL TOPOLOGY -->
+    <section id="research-diff-topology" class="tab-panel">
+      <a class="back-link" onclick="openTab('research')">← Back to Research</a>
+      <h1>Differential Topology</h1>
+      <p class="subtitle">FAPERJ Undergraduate Research (IC) • Advised by Vinicius Gripp Barros Ramos</p>
 
       <div class="card">
-        <h3>Differential Topology</h3>
-        <div class="meta">FAPERJ Undergraduate Research (IC)</div>
         <p>
           My current research and studies focus on <strong>Differential Topology</strong>.
         </p>
@@ -517,7 +532,25 @@
         </p>
       </div>
 
-      <h2>Study Notes (IC)</h2>
+      <h2>Study Log (Dates & Topics)</h2>
+      <ul class="link-list">
+        <li>
+          <div>
+            <span class="date-tag">Add Date</span>
+            <span>Transversality, Sard's theorem, and jet bundles</span>
+          </div>
+          <a href="#" class="pill">Notes PDF</a>
+        </li>
+        <li>
+          <div>
+            <span class="date-tag">Add Date</span>
+            <span>Whitney topology, Baire property, and Thom's Transversality Theorem</span>
+          </div>
+          <a href="#" class="pill">Notes PDF</a>
+        </li>
+      </ul>
+
+      <h2>Study Notes & Seminar PDFs</h2>
       <ul class="link-list">
         <li>
           <span><em>Notes on Differential Topology</em></span>
