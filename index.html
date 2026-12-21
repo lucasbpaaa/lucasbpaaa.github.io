@@ -228,6 +228,22 @@
       color: #ffffff;
     }
 
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--primary);
+      text-decoration: none;
+      margin-bottom: 1.25rem;
+      cursor: pointer;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
     /* Content Cards */
     .card {
       background: var(--card);
@@ -236,6 +252,22 @@
       padding: 1.35rem 1.5rem;
       margin-bottom: 1rem;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .course-link-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .course-link-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(30, 58, 95, 0.08);
     }
 
     .meta {
@@ -264,6 +296,14 @@
 
     .link-list li:last-child {
       border-bottom: none;
+    }
+
+    .date-tag {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--primary);
+      min-width: 110px;
+      display: inline-block;
     }
 
     .pill {
@@ -300,6 +340,10 @@
         width: 180px;
         order: -1;
         margin: 0 auto;
+      }
+      .course-link-card {
+        flex-direction: column;
+        align-items: flex-start;
       }
     }
   </style>
@@ -361,20 +405,74 @@
       </div>
     </section>
 
-    <!-- TEACHING -->
+    <!-- TEACHING (INDEX OF COURSE LINKS) -->
     <section id="teaching" class="tab-panel">
       <h1>Teaching</h1>
-      <p class="subtitle">Past teaching experience, lecture notes, problem sets, and exams.</p>
+      <p class="subtitle">Select a course below to view the dates, topics taught, and PDF materials.</p>
+
+      <div class="card course-link-card" onclick="openTab('course-analysis-2026', 'teaching')">
+        <div>
+          <h3>Analysis for High School Students</h3>
+          <div class="meta" style="margin-bottom: 0;">August – December 2026 • Former Instructor</div>
+        </div>
+        <span class="pill">View Course →</span>
+      </div>
+
+      <!-- To add more courses later, duplicate the card above and create a matching <section id="course-..."> below -->
+    </section>
+
+    <!-- COURSE DETAIL PAGE: ANALYSIS 2026 -->
+    <section id="course-analysis-2026" class="tab-panel">
+      <a class="back-link" onclick="openTab('teaching')">← Back to Teaching</a>
+      <h1>Analysis for High School Students</h1>
+      <p class="subtitle">August – December 2026 • Course Completed</p>
 
       <div class="card">
-        <h3>Former Analysis Instructor (High School Students)</h3>
-        <div class="meta">August – December 2026 • Course Completed</div>
         <p style="margin-bottom: 0;">
           Served as an Analysis instructor for high school students between August and December 2026, covering sequences, series, topology of $\mathbb{R}$, continuity, uniform continuity, and differentiation.
         </p>
       </div>
 
-      <h2>Lecture Notes</h2>
+      <h2>Course Log (Dates & Topics Taught)</h2>
+      <ul class="link-list">
+        <li>
+          <div>
+            <span class="date-tag">Aug 2026</span>
+            <span>Sequences, limits, and basic properties</span>
+          </div>
+          <a href="#" class="pill">Notes PDF</a>
+        </li>
+        <li>
+          <div>
+            <span class="date-tag">Sep 2026</span>
+            <span>Series and convergence tests</span>
+          </div>
+          <a href="#" class="pill">Notes PDF</a>
+        </li>
+        <li>
+          <div>
+            <span class="date-tag">Oct 2026</span>
+            <span>Topology on $\mathbb{R}$ (open and closed sets)</span>
+          </div>
+          <a href="#" class="pill">Notes PDF</a>
+        </li>
+        <li>
+          <div>
+            <span class="date-tag">Nov 2026</span>
+            <span>Continuity and uniform continuity</span>
+          </div>
+          <a href="#" class="pill">Notes PDF</a>
+        </li>
+        <li>
+          <div>
+            <span class="date-tag">Dec 2026</span>
+            <span>Differentiation, Rolle's Theorem, and Mean Value Theorem</span>
+          </div>
+          <a href="#" class="pill">Notes PDF</a>
+        </li>
+      </ul>
+
+      <h2>Lecture Notes, Problem Sets & Exams</h2>
       <ul class="link-list">
         <li>
           <span><em>Lecture Notes — Analysis (Part I: Sequences, Series, and Limits)</em></span>
@@ -384,10 +482,6 @@
           <span><em>Lecture Notes — Continuity and Differentiation</em></span>
           <a href="#" class="pill">PDF (Add Link)</a>
         </li>
-      </ul>
-
-      <h2>Problem Sets</h2>
-      <ul class="link-list">
         <li>
           <span><em>Problem Set 1 — Sequences, Series, and Topology on $\mathbb{R}$</em></span>
           <a href="#" class="pill">PDF (Add Link)</a>
@@ -396,10 +490,6 @@
           <span><em>Problem Set 2 — Continuity, Uniform Continuity, and Derivatives</em></span>
           <a href="#" class="pill">PDF (Add Link)</a>
         </li>
-      </ul>
-
-      <h2>Exams</h2>
-      <ul class="link-list">
         <li>
           <span><em>Midterm Exam — Analysis</em></span>
           <a href="#" class="pill">PDF (Add Link)</a>
@@ -469,12 +559,13 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    function openTab(tabId) {
+    function openTab(tabId, activeNavTab) {
+      const navTarget = activeNavTab || tabId;
       document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
       document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
 
       const targetPanel = document.getElementById(tabId);
-      const targetBtn = document.querySelector(`nav button[data-tab="${tabId}"]`);
+      const targetBtn = document.querySelector(`nav button[data-tab="${navTarget}"]`);
       if (targetPanel) targetPanel.classList.add('active');
       if (targetBtn) targetBtn.classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
